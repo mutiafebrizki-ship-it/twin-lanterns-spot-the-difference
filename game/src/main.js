@@ -92,8 +92,13 @@ canvas.addEventListener('pointerdown', (event) => {
 });
 
 window.addEventListener('keydown', (event) => {
-  sound.unlock();
   const key = event.key.toLowerCase();
+  // Holding a key down must not fire discrete actions repeatedly: a held H
+  // would burn every hint, a held Space would skip past the clear card, and
+  // a held P would flicker pause. Reticle movement keys may repeat.
+  const movement = ['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'a', 'd', 'w', 's'];
+  if (event.repeat && !movement.includes(key)) return;
+  sound.unlock();
   if (key === 'm') { sound.toggleMute(); return; }
   if (key === 'p' || key === 'escape') {
     if (state.screen === 'playing') state.screen = 'paused';

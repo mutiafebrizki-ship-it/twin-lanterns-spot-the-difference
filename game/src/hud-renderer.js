@@ -93,19 +93,24 @@ function drawHeader(ctx, state, muted) {
 
   // Score, mistakes and clock on the right of the counter.
   text(ctx, `SCORE ${state.score}`, 878, 40, 21, INK, 'left', '800');
-  const mins = Math.floor(state.timeLeft / 60);
-  const secs = Math.floor(state.timeLeft % 60);
+  // Round up so the clock reads the full allowance at the start of a night
+  // and only reaches 0:00 when the time is actually gone.
+  const shown = Math.ceil(state.timeLeft);
+  const mins = Math.floor(shown / 60);
+  const secs = shown % 60;
   const clock = `${mins}:${String(secs).padStart(2, '0')}`;
   const urgent = state.timeLeft <= 20 && state.screen === 'playing';
   text(ctx, clock, 878, 72, 27, urgent ? '#ff7a6e' : INK, 'left', '800');
+  // All five mistake crosses must fit between the clock and the hint button
+  // (which starts at x=1012); a wider pitch hid the last two underneath it.
   for (let i = 0; i < MAX_MISTAKES; i += 1) {
-    const x = 952 + i * 22;
+    const x = 944 + i * 15.5;
     ctx.strokeStyle = i < state.mistakes ? '#ff7a6e' : 'rgba(255,255,255,0.3)';
     ctx.lineWidth = 3;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(x - 5, 67); ctx.lineTo(x + 5, 77);
-    ctx.moveTo(x + 5, 67); ctx.lineTo(x - 5, 77);
+    ctx.moveTo(x - 4.5, 67.5); ctx.lineTo(x + 4.5, 76.5);
+    ctx.moveTo(x + 4.5, 67.5); ctx.lineTo(x - 4.5, 76.5);
     ctx.stroke();
   }
 

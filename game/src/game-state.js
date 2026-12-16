@@ -76,6 +76,8 @@ export class GameState {
 
   retryLevel() {
     this.score = this.scoreAtLevelStart;
+    // Finds from the abandoned attempt no longer count toward the campaign.
+    this.totalFound -= this.found.size;
     this.startLevel(this.levelIndex);
   }
 
@@ -124,7 +126,9 @@ export class GameState {
     this.score = Math.max(0, this.score - 30);
     this.timeLeft = Math.max(0, this.timeLeft - WRONG_TIME_PENALTY);
     this.wrongMarks.push({ x, y, panel, until: now + 0.9 });
-    if (this.mistakes >= MAX_MISTAKES) {
+    if (this.mistakes >= MAX_MISTAKES || this.timeLeft <= 0) {
+      // The time penalty can burn the last seconds: end the night at once
+      // instead of leaving the player clicking at 0:00 until the next tick.
       this.screen = 'game-over';
       return 'over';
     }

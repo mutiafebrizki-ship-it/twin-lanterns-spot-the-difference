@@ -8,9 +8,12 @@ Two pictures of a lantern-festival harbor hang side by side — and the twin
 has been quietly rearranged. A lantern changed colour, the roof cat slipped
 away, a duck paddled off. Find every difference before the lanterns burn down.
 
-**Play:** open `game/index.html` in a desktop browser. It is plain static
-files with no build step and no network requests; every pixel is painted
-procedurally on a canvas and every sound is synthesized with WebAudio.
+**Play:** serve the `game/` folder with any static HTTP server (for example
+`python3 -m http.server` from the repo root, then open
+`http://localhost:8000/game/`) in a desktop browser. It is plain static
+files with no build step and no network requests beyond its own modules;
+every pixel is painted procedurally on a canvas and every sound is
+synthesized with WebAudio.
 
 ## The three nights
 
